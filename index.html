@@ -1,83 +1,203 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sao game</title>
-  <link rel="stylesheet" href="All-style.css">
-  <script>src="script.js"</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<title>Ascent Blade — Fall of the Eternal Seal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- СТАРТОВЫЙ ЭКРАН (название, айнкрад, старт) -->
-  <div id="start-screen">
-    <h1 id="sao">Sword Art Online</h1>
-    <div id="sword"><span class="sword-text">Fall of Immortal Object</span></div>
-    <button id="btn-start"><span class="btn-text">Start</span></button>
-    <audio src=""></audio>
-  </div>
 
-  <!-- СТАРТОВЫЙ ЭКРАН 2 (видео погружения+видео догадки о бессмертном объекте) -->
-  <div id="video-screen">
-    <video src=""></video>
-    <button id="skip-btn">Skip</button>
-  </div>
+<main id="app">
 
-  <!-- ЭКРАН МЕНЮ (immortal + пройти игру?) -->
-  <div id="menu-screen">
-    <div id="hpBar" class="flex">
-        <div id="Kirito">
-            <div class="flex">
-                <div id="?"></div>
-                <div class="flex" id="all">
-                    <div id="name">Kirito</div>
-                    <div id="hp_back">
-                        <div id="hp"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex">
-                <div id="hp_max">1000/1000</div>
-                <div id="lvl"> LV: 1</div>
-            </div>
-        </div>
-        <div id="Heathcliff">
-            <div class="flex">
-                <div id="?"></div>
-                <div class="flex" id="all">
-                    <div id="name">Heathcliff</div>
-                    <div id="hp_back">
-                        <div id="hp"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex">
-                <div id="hp_max">1000/1000</div>
-                <div id="lvl"> LV: 3</div>
-            </div>
-        </div>
+  <!-- ЭКРАН 1: Заставка -->
+  <section class="screen active" id="s1">
+    <div class="bg bg-aincrad" data-asset="aincradBg">
+      <div class="triangle"></div>
+      <div class="ph-label">Здесь фото: Айнкрад</div>
+    </div>
+    <div class="title-wrap">
+      <div class="title-rule"></div>
+      <h1 class="title-1" id="titleLine1"></h1>
+      <h2 class="title-2" id="titleLine2"></h2>
+      <div class="title-rule"></div>
+    </div>
+    <button class="btn-main" id="btnStart">СТАРТ</button>
+  </section>
+
+  <!-- ЭКРАН 2: Видео-вступление -->
+  <section class="screen" id="s2">
+    <div class="bg bg-aincrad" data-asset="aincradBg">
+      <div class="triangle"></div>
+      <div class="ph-label">Здесь фото: Айнкрад</div>
+    </div>
+    <div class="video-box" id="introVideo"></div>
+    <button class="btn-ghost skip" id="btnSkipIntro">ПРОПУСК ▶▶</button>
+  </section>
+
+  <!-- ЭКРАН 3: Системное окно + выбор сложности -->
+  <section class="screen" id="s3">
+    <div class="bg bg-boss" data-asset="bossBg">
+      <div class="boss-holder"></div>
+      <div class="ph-label">Здесь фон: босс (картинка)</div>
     </div>
 
-    <div class="object" id="immortal">Immortal<br>object</div>
-
-    <div id="choice">
-      <h3>Принять вызов?</h3>
-      <button class="start" id="yes"></button>
-      <button class="start" id="no"></button>
+    <div class="sys-banner purple">
+      <div class="shape"><span id="sysTitle"></span></div>
     </div>
-  </div>
 
-  <!-- ЭКРАН МЕНЮ 2 (пройти игру? -> выбор уровня) -->
-  <div id="level-screen">
-    <!-- оставить menu-screen только поменять div/choice на две другие кнопки -->
-  </div>
+    <div class="choice">
+      <p class="choice-q" id="choiceQ"></p>
+      <div class="choice-row">
+        <button class="diff-card easy" data-diff="easy"><b>ЛЕГКО</b></button>
+        <button class="diff-card hard" data-diff="hard"><b>СЛОЖНО</b></button>
+      </div>
+    </div>
+  </section>
 
-  <!-- ЭКРАН БОЯ ЛЕГКИЙ (механика боя легкого уровня) -->
-   <!-- ЭКРАН БОЯ СЛОЖНЫЙ (механика боя сложного уровня) -->
-   <!-- ЭКРАН GAME OVER (win + видео айнкрад рушится) -->
-   <!-- ЭКРАН GAME OVER (lose + перенаправление на экран меню) -->
-  
+  <!-- ЭКРАНЫ 4 и 5: Бой (легкий / сложный — один экран, разные параметры) -->
+  <section class="screen" id="sBattle">
+    <div class="bg bg-boss" data-asset="bossBg">
+      <div class="boss-holder" id="bossHolder"></div>
+      <div class="ph-label">Здесь фон: босс (картинка)</div>
+    </div>
+    <div class="bg bg-boss-attack" data-asset="bossAttackBg">
+      <div class="attack-ph"></div>
+      <div class="ph-label">Здесь гифка: босс атакует</div>
+    </div>
+
+    <div class="hit-vignette" id="hitVignette"></div>
+
+    <div class="hud">
+      <div class="hp hp-boss">
+        <div class="hp-meta"><span class="hp-name" id="bossName"></span><span class="hp-lv" id="bossLv"></span></div>
+        <div class="hp-track"><div class="hp-inner"><div class="hp-ghost"></div><div class="hp-fill"></div></div></div>
+        <div class="hp-num"></div>
+      </div>
+      <div class="hp hp-player">
+        <div class="hp-meta"><span class="hp-name" id="heroName"></span><span class="hp-lv" id="turnLabel">TURN 1</span></div>
+        <div class="hp-track"><div class="hp-inner"><div class="hp-ghost"></div><div class="hp-fill"></div></div></div>
+        <div class="hp-num"></div>
+      </div>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="turn-banner" id="turnBanner"></div>
+      <div class="fx-layer" id="fxLayer"></div>
+
+      <!-- Рука с мечом (вид от первого лица) -->
+      <div class="hand" id="hand">
+        <svg viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="blade" x1="0" x2="1">
+              <stop offset="0" stop-color="#9fb3c8"/><stop offset=".5" stop-color="#f2f8ff"/><stop offset="1" stop-color="#7d93a8"/>
+            </linearGradient>
+            <linearGradient id="sleeve" x1="0" x2="1">
+              <stop offset="0" stop-color="#10131c"/><stop offset="1" stop-color="#232a3a"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-14 160 330)">
+            <polygon points="160,0 177,32 177,262 143,262 143,32" fill="url(#blade)" stroke="#5b6b7c" stroke-width="2"/>
+            <line x1="160" y1="30" x2="160" y2="255" stroke="#6f8397" stroke-width="2" opacity=".7"/>
+            <rect x="112" y="262" width="96" height="16" rx="6" fill="#2b3446" stroke="#5ad7ff" stroke-width="2"/>
+            <rect x="150" y="278" width="20" height="70" rx="6" fill="#161b27"/>
+            <rect x="126" y="290" width="76" height="62" rx="18" fill="#0e1119" stroke="#3a4560" stroke-width="2"/>
+            <rect x="130" y="296" width="16" height="30" rx="8" fill="#171c29"/>
+            <rect x="148" y="296" width="16" height="30" rx="8" fill="#171c29"/>
+            <rect x="166" y="296" width="16" height="30" rx="8" fill="#171c29"/>
+            <rect x="184" y="296" width="16" height="30" rx="8" fill="#171c29"/>
+            <ellipse cx="124" cy="322" rx="12" ry="22" fill="#141926" stroke="#3a4560" stroke-width="2"/>
+            <polygon points="130,346 202,346 262,460 96,460" fill="url(#sleeve)" stroke="#3a4560" stroke-width="2"/>
+            <rect x="124" y="340" width="84" height="14" rx="5" fill="#2b3446" stroke="#5ad7ff" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="log" id="battleLog"></div>
+
+    <div class="actions" id="actions">
+      <button class="act act-attack" data-act="attack"><b>⚔ АТАКА</b><small id="hintAttack"></small></button>
+      <button class="act act-skill"  data-act="skill"><b>✦ SWORD SKILL</b><small id="hintSkill"></small></button>
+      <button class="act act-ult"    data-act="ult"><b>★ УЛЬТА</b><small id="hintUlt"></small></button>
+      <button class="act act-defend" data-act="defend"><b>🛡 ЗАЩИТА</b><small id="hintDefend"></small></button>
+    </div>
+
+    <!-- QTE парирования -->
+    <div class="qte" id="parryQte">
+      <div class="qte-hint" id="parryHint"></div>
+      <div class="parry-stage">
+        <div class="parry-target"></div>
+        <div class="parry-ring" id="parryRing"></div>
+      </div>
+      <div class="qte-sub">Нажми по экрану, когда появится кольцо</div>
+    </div>
+
+    <!-- QTE ульты -->
+    <div class="qte" id="ultQte">
+      <div class="qte-hint ult">★ УЛЬТА — ПОВТОРИ КОМБИНАЦИЮ</div>
+      <div class="ult-seq" id="ultSeq"></div>
+      <div class="ult-timer"><i id="ultTimerBar"></i></div>
+      <div class="ult-pad">
+        <button data-k="↑">↑</button><button data-k="↓">↓</button>
+        <button data-k="←">←</button><button data-k="→">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 6: Победа -->
+  <section class="screen" id="s6">
+    <div class="bg bg-aincrad" data-asset="aincradBg">
+      <div class="triangle"></div>
+      <div class="ph-label">Здесь фото: Айнкрад</div>
+    </div>
+    <div class="video-box" id="victoryVideo"></div>
+    <button class="btn-ghost skip" id="btnSkipVictory">ПРОПУСК ▶▶</button>
+    <div class="end-actions" id="victoryActions">
+      <div class="victory-title">FLOOR CLEARED</div>
+      <button class="btn-main" id="btnAgain">В НАЧАЛО</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 7: Поражение -->
+  <section class="screen" id="s7">
+    <div class="sys-banner red">
+      <div class="shape"><span>YOU ARE DEAD</span></div>
+    </div>
+    <button class="btn-main danger" id="btnRetry">Повторить?</button>
+  </section>
+
+</main>
+
+<template id="tplBoss">
+  <svg class="boss-svg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#b8482f"/>
+      </radialGradient>
+    </defs>
+    <path d="M40 120 L10 310 L100 285 L190 310 L160 120Z" fill="#4a1033" stroke="#c94a8a" stroke-width="2"/>
+    <rect x="62" y="100" width="76" height="110" rx="12" fill="#39465e" stroke="#9fb6d6" stroke-width="3"/>
+    <rect x="80" y="210" width="16" height="90" rx="6" fill="#2d3850" stroke="#9fb6d6" stroke-width="2"/>
+    <rect x="104" y="210" width="16" height="90" rx="6" fill="#2d3850" stroke="#9fb6d6" stroke-width="2"/>
+    <ellipse cx="58" cy="108" rx="26" ry="18" fill="#4a5b78" stroke="#9fb6d6" stroke-width="3"/>
+    <ellipse cx="142" cy="108" rx="26" ry="18" fill="#4a5b78" stroke="#9fb6d6" stroke-width="3"/>
+    <path d="M100 10 Q120 -6 126 28" fill="none" stroke="#c94a8a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M70 40 Q70 8 100 8 Q130 8 130 40 L130 84 Q100 98 70 84Z" fill="#4a5b78" stroke="#9fb6d6" stroke-width="3"/>
+    <rect x="76" y="44" width="48" height="10" rx="4" fill="#0a0d14"/>
+    <rect x="97" y="44" width="6" height="36" fill="#0a0d14"/>
+    <rect x="76" y="44" width="48" height="10" rx="4" fill="none" stroke="#ff4a6a" stroke-width="1.5" opacity=".9"/>
+    <path d="M4 120 L56 120 L56 220 Q30 262 4 220Z" fill="#2b364d" stroke="#d6b45a" stroke-width="3"/>
+    <circle cx="30" cy="168" r="18" fill="url(#sun)" stroke="#d6b45a" stroke-width="2"/>
+    <rect x="164" y="40" width="10" height="150" rx="4" fill="#cfe0f2" stroke="#7d93a8" stroke-width="2"/>
+    <rect x="150" y="186" width="38" height="8" rx="3" fill="#d6b45a"/>
+    <rect x="164" y="194" width="10" height="34" rx="3" fill="#2d3850"/>
+  </svg>
+</template>
+
+<script src="game.js"></script>
 </body>
-
 </html>
